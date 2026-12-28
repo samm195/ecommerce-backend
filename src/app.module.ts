@@ -3,9 +3,10 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { ProductsModule } from './products/products.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [UsersModule, ProductsModule],
+  imports: [ConfigModule.forRoot(),UsersModule, ProductsModule],
   controllers: [AppController],
   providers: [AppService],
 })
