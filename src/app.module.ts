@@ -10,6 +10,7 @@ import { MongooseModule } from "@nestjs/mongoose";
 @Module({
   imports: [ConfigModule.forRoot(),
     MongooseModule.forRoot(process.env.MONGODB_URI||""), 
+    UsersModule,
     ProductsModule],
   controllers: [AppController],
   providers: [AppService],
