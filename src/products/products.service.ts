@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable,NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Product, ProductDocument } from './product.schema';
@@ -20,17 +20,30 @@ export class ProductsService {
     return this.productModel.find().exec();
   }
 
-  findOne(id: string) {
-    return this.productModel.findById(id).exec();
+  async findOne(id: string) {
+    const product=await this.productModel.findById(id).exec();
+    if(!product){
+      throw new NotFoundException(`Product with id ${id} not found`);
+    }
+    return product;
+
   }
 
-  update(id: string, data: UpdateProductDto) {
-    return this.productModel
+  async update(id: string, data: UpdateProductDto) {
+    const product= await this.productModel
       .findByIdAndUpdate(id, data, { new: true })
       .exec();
+    if(!product){
+      throw new NotFoundException(`Product with id ${id} not found`);
+    }
+    return product;
   }
 
-  remove(id: string) {
-    return this.productModel.findByIdAndDelete(id).exec();
+  async remove(id: string) {
+    const product=await  this.productModel.findByIdAndDelete(id).exec();
+    if(!product){
+      throw new NotFoundException(`Product with id ${id} not found`);
+    }
+    return product;
   }
 }
