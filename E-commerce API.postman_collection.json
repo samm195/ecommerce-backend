@@ -1,0 +1,204 @@
+{
+  "info": {
+    "_postman_id": "37e9888f-35d2-438b-9401-7171c83e8008",
+    "name": "E-commerce API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58580730",
+    "_collection_link": "https://go.postman.co/collection/58580730-37e9888f-35d2-438b-9401-7171c83e8008?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "create user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"ivan\",\r\n  \"email\": \"ivan@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:2000/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2000",
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get all users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:2000/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2000",
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get user by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:2000/users/6b36334ee2d9290cb5019568",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2000",
+              "path": [
+                "users",
+                "6b36334ee2d9290cb5019568"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "create product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Laptop HP\",\r\n  \"description\": \"HP laptop with 16GB RAM and 512GB SSD\",\r\n  \"price\": 2500,\r\n  \"stock\": 10,\r\n  \"category\": \"Electronics\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:2000/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2000",
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get all products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:2000/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2000",
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:2000/products/6b363444e2d9290cb501956c",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2000",
+              "path": [
+                "products",
+                "6b363444e2d9290cb501956c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update product",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"price\": 2000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:2000/products/6b363444e2d9290cb501956c",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2000",
+              "path": [
+                "products",
+                "6b363444e2d9290cb501956c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:2000/products/6b363444e2d9290cb501956c",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2000",
+              "path": [
+                "products",
+                "6b363444e2d9290cb501956c"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
