@@ -1,6 +1,12 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
+
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { isValidObjectId, Model } from 'mongoose';
 
 import { Product, ProductDocument } from './product.schema';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -22,6 +28,10 @@ export class ProductsService {
   }
 
   async findOne(id: string) {
+    if (!isValidObjectId(id)) {
+      throw new BadRequestException('Invalid product ID');
+    }
+
     const product = await this.productModel.findById(id).exec();
 
     if (!product) {
@@ -32,8 +42,15 @@ export class ProductsService {
   }
 
   async update(id: string, data: UpdateProductDto) {
+    if (!isValidObjectId(id)) {
+      throw new BadRequestException('Invalid product ID');
+    }
+
     const product = await this.productModel
-      .findByIdAndUpdate(id, data, { new: true, runValidators: true })
+      .findByIdAndUpdate(id, data, {
+        new: true,
+        runValidators: true,
+      })
       .exec();
 
     if (!product) {
@@ -44,6 +61,10 @@ export class ProductsService {
   }
 
   async remove(id: string) {
+    if (!isValidObjectId(id)) {
+      throw new BadRequestException('Invalid product ID');
+    }
+
     const product = await this.productModel.findByIdAndDelete(id).exec();
 
     if (!product) {

@@ -1,6 +1,13 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+  ConflictException,
+} from '@nestjs/common';
+
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { isValidObjectId, Model } from 'mongoose';
 
 import { User, UserDocument } from './user.schema';
 import { CreateUserDto } from './dto/create-user.dto';
@@ -12,8 +19,16 @@ export class UsersService {
     private userModel: Model<UserDocument>,
   ) {}
 
-  create(data: CreateUserDto) {
-    return this.userModel.create(data);
+  async create(data: CreateUserDto) {
+    try {
+      return await this.userModel.create(data);
+    } catch (error: any) {
+      if (error.code === 11000) {
+        throw new ConflictException('Email already exists');
+      }
+
+      throw error;
+    }
   }
 
   findAll() {
@@ -21,6 +36,10 @@ export class UsersService {
   }
 
   async findOne(id: string) {
+    if (!isValidObjectId(id)) {
+      throw new BadRequestException('Invalid user ID');
+    }
+
     const user = await this.userModel.findById(id).exec();
 
     if (!user) {
